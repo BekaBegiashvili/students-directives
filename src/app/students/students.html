@@ -1,0 +1,43 @@
+<div class="container">
+  <h2>სტუდენტების სია</h2>
+
+  <div class="overall">
+    <strong>საერთო საშუალო:</strong>
+    {{ overallAverage | number: '1.2-2' }}
+  </div>
+
+  <ng-template #canceledBadge>
+    <span class="badge badge-canceled">გაუქმებული</span>
+  </ng-template>
+
+  <ul class="student-list">
+    <li *ngFor="let student of students; let i = index" class="student-item">
+      <div class="student-header">
+        <span class="number">{{ i + 1 }}.</span>
+        <span class="name">{{ student.name }}</span>
+
+        <ng-container *ngIf="!student.active" [ngTemplateOutlet]="canceledBadge"> </ng-container>
+
+        <span
+          class="badge badge-best"
+          *ngIf="student.grades.length > 0 && getAverage(student.grades) > overallAverage"
+        >
+          საუკეთესო
+        </span>
+      </div>
+
+      <div class="student-body">
+        <ng-container *ngIf="student.grades.length === 0; else hasGrades">
+          <span class="no-grades">ნიშნები არ არის</span>
+        </ng-container>
+
+        <ng-template #hasGrades>
+          <span class="average"> საშუალო: {{ getAverage(student.grades) | number: '1.2-2' }} </span>
+          <span class="grade grade-{{ getGrade(getAverage(student.grades)) }}">
+            გრეიდი: {{ getGrade(getAverage(student.grades)) }}
+          </span>
+        </ng-template>
+      </div>
+    </li>
+  </ul>
+</div>

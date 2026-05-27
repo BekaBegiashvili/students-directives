@@ -1,0 +1,51 @@
+.container {
+  max-width: 600px;
+  margin: 20px auto;
+  font-family: sans-serif;
+}
+
+.overall {
+  background: #eef;
+  padding: 10px;
+  border-radius: 6px;
+  margin-bottom: 15px;
+}
+
+.student-list {
+  list-style: none;
+  padding: 0;
+}
+
+.student-item {
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  padding: 10px 14px;
+  margin-bottom: 8px;
+}
+
+.student-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.number { font-weight: bold; }
+.name   { font-size: 1.1em; }
+
+.badge {
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 0.8em;
+  color: #fff;
+}
+.badge-canceled { background: #c0392b; }
+.badge-best     { background: #27ae60; }
+
+.no-grades { color: #888; font-style: italic; }
+
+.grade { margin-left: 10px; font-weight: bold; }
+.grade-A { color: #27ae60; }
+.grade-B { color: #2980b9; }
+.grade-C { color: #f39c12; }
+.grade-F { color: #c0392b; }
